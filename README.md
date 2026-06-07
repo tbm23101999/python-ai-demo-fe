@@ -12,10 +12,7 @@ Frontend application for the AI Chat platform built with Next.js, React, TypeScr
 
 ### 1. Clone the Repository
 
-```bash
-git clone <repository-url>
-cd <repository-name>
-```
+Clone repo by ssh or https
 
 ### 2. Install Dependencies
 
