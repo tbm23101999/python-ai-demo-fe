@@ -1,36 +1,186 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Chat Frontend
 
-## Getting Started
+Frontend application for the AI Chat platform built with Next.js, React, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Requirements
+
+- Node.js 20+ (recommended)
+- npm, yarn, pnpm, or bun
+- Running backend API
+
+## Project Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd <repository-name>
+```
+
+### 2. Install Dependencies
+
+Using npm:
+
+```bash
+npm install
+```
+
+Using yarn:
+
+```bash
+yarn install
+```
+
+Using pnpm:
+
+```bash
+pnpm install
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+Example:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+## Running the Application
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Application will be available at:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Build for Production
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+Run the production build:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Linting
 
-## Deploy on Vercel
+```bash
+npm run lint
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Environment Variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable            | Description          |
+| ------------------- | -------------------- |
+| NEXT_PUBLIC_API_URL | Backend API base URL |
+
+## Features
+
+### Authentication
+
+- User registration
+- User login
+- JWT-based authentication
+- Protected routes
+
+### Chat
+
+- Create new chat sessions
+- Chat with AI assistant
+- View chat history
+- Persist conversations
+
+### Future Enhancements
+
+- Multiple chat conversations
+- Chat management
+- User profile management
+- Conversation search
+- File uploads
+- AI model selection
+
+## Project Structure
+
+```text
+.
+├── public/
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── hooks/
+│   ├── services/
+│   ├── lib/
+│   ├── types/
+│   └── utils/
+├── .env.local
+├── next.config.ts
+├── package.json
+└── README.md
+```
+
+## Backend Integration
+
+The frontend expects the backend API to be running.
+
+Default backend URL:
+
+```text
+http://localhost:8000
+```
+
+Example API endpoints:
+
+```text
+POST /auth/register
+POST /auth/login
+GET  /chats
+POST /chats
+POST /chats/{chat_id}/messages
+```
+
+## Development Workflow
+
+Install a new package:
+
+```bash
+npm install <package-name>
+```
+
+Start development server:
+
+```bash
+npm run dev
+```
+
+Build project:
+
+```bash
+npm run build
+```
+
+Run linting:
+
+```bash
+npm run lint
+```
+
+## Notes
+
+- Never commit `.env.local` files.
+- Ensure the backend API is running before using the chat features.
+- Update `NEXT_PUBLIC_API_URL` when connecting to staging or production environments.
