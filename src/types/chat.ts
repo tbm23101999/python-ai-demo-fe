@@ -23,12 +23,12 @@ export interface SendMessageResponse {
   session: ChatSessionSummary;
 }
 
+export interface SendMessageStreamResponse {
+  aiResponse: string;
+  session: ChatSessionSummary;
+}
+
 export interface GetChatSessionOptions {
   limit?: number;
   before?: string;
-}
-
-export interface StreamMessageResult {
-  text: string;
-  sessionId: string | null;
 }
