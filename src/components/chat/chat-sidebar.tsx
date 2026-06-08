@@ -1,4 +1,9 @@
+import { toCapitalize } from "@/lib/utils";
 import type { ChatSessionSummary } from "@/types/chat";
+import { useState } from "react";
+
+import { logout } from "@/services/auth-service";
+import { useRouter } from "next/navigation";
 
 interface ChatSidebarProps {
   sessions: ChatSessionSummary[];
@@ -6,8 +11,6 @@ interface ChatSidebarProps {
   isLoadingSessions: boolean;
   onNewChat: () => void;
   onSelectSession: (sessionId: string) => void;
-  onLogout: () => void;
-  isLoggingOut: boolean;
 }
 
 function formatSessionDate(value: string) {
@@ -23,9 +26,23 @@ export default function ChatSidebar({
   isLoadingSessions,
   onNewChat,
   onSelectSession,
-  onLogout,
-  isLoggingOut,
 }: ChatSidebarProps) {
+  const router = useRouter();
+
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  const onLogout = async () => {
+    setIsLoggingOut(true);
+
+    try {
+      await logout();
+      router.push("/login");
+      router.refresh();
+    } catch {
+      setIsLoggingOut(false);
+    }
+  };
+
   return (
     <aside className="flex h-full min-h-0 w-72 shrink-0 flex-col overflow-hidden border-r border-zinc-200 bg-zinc-50/80 dark:border-zinc-800 dark:bg-zinc-950/80">
       <div className="shrink-0 border-b border-zinc-200 p-4 dark:border-zinc-800">
@@ -88,7 +105,7 @@ export default function ChatSidebar({
                   }`}
                 >
                   <p className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-50">
-                    {session.title}
+                    {toCapitalize(session.title)}
                   </p>
                   <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                     {formatSessionDate(session.created_at)}
